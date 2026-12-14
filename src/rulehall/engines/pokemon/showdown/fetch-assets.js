@@ -86,11 +86,12 @@ const TM_TYPES = new Set(
     .map((move) => move.type.toLowerCase()),
 );
 const VENDOR = path.join(__dirname, "..", "..", "..", "..", "..", "vendor", "showdown");
+const BATTLE_DATA = "js/battledata.js";
 const FILES = [
   "js/lib/jquery-1.11.0.min.js",
   "js/lib/html-sanitizer-minified.js",
   "js/battle-sound.js",
-  "js/battledata.js",
+  BATTLE_DATA,
   "data/pokedex-mini.js",
   "data/pokedex-mini-bw.js",
   "data/graphics.js",
@@ -242,6 +243,10 @@ function itemFiles() {
 }
 
 async function main() {
+  if (process.argv[2] === "--battledata-only") {
+    await fetchFile(BATTLE_DATA);
+    return;
+  }
   let fetched = 0;
   for (const file of FILES) fetched += await fetchFile(file);
   const { BattlePokemonSprites } = require(path.join(VENDOR, "data", "pokedex-mini.js"));
