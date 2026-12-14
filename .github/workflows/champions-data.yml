@@ -36,6 +36,7 @@ jobs:
           echo "moved=true" >> "$GITHUB_OUTPUT"
           sed -i "s/$old/$new/g" "$SHOWDOWN/package.json" docs/POKEMON.md
           npm --prefix "$SHOWDOWN" install --omit=optional
+          node "$SHOWDOWN/fetch-assets.js" --battledata-only
           npm --prefix "$SHOWDOWN" run export-dex
       - name: Export
         shell: bash
