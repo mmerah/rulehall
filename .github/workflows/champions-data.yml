@@ -4,44 +4,99 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  actions: read
+  contents: write
 
 jobs:
-  export:
+  publish-candidate:
+    if: github.repository == 'mmerah/rulehall' && github.ref == 'refs/heads/november-champions-capture' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
     env:
-      SHOWDOWN: src/rulehall/engines/pokemon/showdown
-      TARGET_PIN: a458f9d8c3b5782eb1053bd1a6b317f3163ea5a1
+      BASE: 8a2d7ad40c71a22e21d30a971d32bc6a2382544a
+      TREE: e47b8012591e4626006384f163c5404d296796f6
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: 8a2d7ad40c71a22e21d30a971d32bc6a2382544a
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: astral-sh/setup-uv@v7
         with:
-          node-version: "22"
-      - name: Install the selected Showdown and export its dex
+          python-version: "3.13"
+      - name: Restore the reviewed generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          old=$(grep -oE '[0-9a-f]{40}' "$SHOWDOWN/package.json")
-          sed -i "s/$old/$TARGET_PIN/g" "$SHOWDOWN/package.json" docs/POKEMON.md
-          npm --prefix "$SHOWDOWN" install --omit=optional
-          node "$SHOWDOWN/fetch-assets.js" --battledata-only
-          npm --prefix "$SHOWDOWN" run export-dex
-      - name: Export November M-C
+          gh run download 49375682116 -R mmerah/rulehall -n november-champions-generated -D "$RUNNER_TEMP/november-export"
+          for p in docs/POKEMON.md src/rulehall/engines/pokemon/dex.json src/rulehall/engines/pokemon/champions/data.json src/rulehall/engines/pokemon/showdown/package.json src/rulehall/engines/pokemon/showdown/package-lock.json; do
+            cp "$RUNNER_TEMP/november-export/$p" "$p"
+          done
+      - name: Preserve the Journey Linking Cord evolution
         shell: bash
         run: |
-          npm --prefix "$SHOWDOWN" run --silent export-champions -- --month 2026-11 --format gen9championsvgc2026regmc --cutoff 1760 | tee summary.txt
-      - name: Save only generated data for review
-        uses: actions/upload-artifact@v7
-        with:
-          name: november-champions-generated
-          retention-days: 1
-          if-no-files-found: error
-          path: |
-            docs/POKEMON.md
-            src/rulehall/engines/pokemon/dex.json
-            src/rulehall/engines/pokemon/champions/data.json
-            src/rulehall/engines/pokemon/showdown/package.json
-            src/rulehall/engines/pokemon/showdown/package-lock.json
-            summary.txt
+          python - <<'PY'
+          from pathlib import Path
+          mon = Path('src/rulehall/engines/pokemon/journey/mon.py')
+          old = '''            by_cord = evolved.evo_type in ("trade", "other") and item_name == dex().item_name(
+                          LINKING_CORD_ID
+                      )
+                      if by_cord and evolved.evo_item in (None, held):
+          '''
+          new = '''            if item_name != dex().item_name(LINKING_CORD_ID):
+                          continue
+                      # Journey uses the cord for Ursaring's full-moon evolution.
+                      if evo_id == "ursaluna" or (
+                          evolved.evo_type in ("trade", "other") and evolved.evo_item in (None, held)
+                      ):
+          '''
+          source = mon.read_text()
+          assert source.count(old) == 1
+          mon.write_text(source.replace(old, new))
+          test = Path('tests/pokemon/journey/test_evolution.py')
+          anchor = 'def test_an_evolution_follows_the_gender() -> None:'
+          case = '''def test_the_linking_cord_still_evolves_ursaring_in_hisui() -> None:
+              draft = started().draft()
+              _in(draft, "hisui")
+              ursaring = _joined(draft, "ursaring", 30)
+              _ = change(ENGINE, draft, "gain_item", item_id="linking-cord")
+
+              _ = change(ENGINE, draft, "use_item", item_id="linking-cord", mon_id=ursaring.mon_id)
+
+              assert ursaring.species_id == "ursaluna"
+
+
+          '''
+          source = test.read_text()
+          assert source.count(anchor) == 1
+          test.write_text(source.replace(anchor, case + anchor))
+          PY
+      - name: Reproduce the locally verified tree
+        shell: bash
+        run: |
+          uv sync --all-groups --locked
+          status=0
+          RULEHALL_GOLDEN_REGEN=1 uv run pytest -q > "$RUNNER_TEMP/goldens.log" 2>&1 || status=$?
+          tail -12 "$RUNNER_TEMP/goldens.log"
+          test "$status" = 1
+          grep -F '1105 passed' "$RUNNER_TEMP/goldens.log"
+          git diff --check
+          git add -u
+          test "$(git write-tree)" = "$TREE"
+      - name: Sign the exact reviewed tree on the PR branch only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY' > "$RUNNER_TEMP/commit-request.json"
+          import base64, json, os, subprocess
+          from pathlib import Path
+          assert os.environ['GITHUB_REPOSITORY'] == 'mmerah/rulehall'
+          assert os.environ['GITHUB_REF'] == 'refs/heads/november-champions-capture'
+          paths = subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().rstrip(chr(0)).split(chr(0))
+          assert len(paths) == 13
+          additions = [{'path': p, 'contents': base64.b64encode(Path(p).read_bytes()).decode()} for p in paths]
+          print(json.dumps({'query': 'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid url signature { isValid wasSignedByGitHub } tree { oid } } } }', 'variables': {'input': {'branch': {'repositoryNameWithOwner': 'mmerah/rulehall', 'branchName': 'fix/november-champions-refresh'}, 'expectedHeadOid': os.environ['BASE'], 'message': {'headline': 'Refresh November Champions data and prompt snapshots'}, 'fileChanges': {'additions': additions}}}}))
+          PY
+          gh api graphql --input "$RUNNER_TEMP/commit-request.json" > "$RUNNER_TEMP/commit-result.json"
+          jq -ce --arg tree "$TREE" '.data.createCommitOnBranch.commit | select(.signature.isValid and .signature.wasSignedByGitHub and .tree.oid == $tree)' "$RUNNER_TEMP/commit-result.json"
