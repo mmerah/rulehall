@@ -74,6 +74,17 @@ def test_the_linking_cord_needs_the_held_item_of_a_trade_evolution() -> None:
     assert onix.item_id is None
 
 
+def test_the_linking_cord_still_evolves_ursaring_in_hisui() -> None:
+    draft = started().draft()
+    _in(draft, "hisui")
+    ursaring = _joined(draft, "ursaring", 30)
+    _ = change(ENGINE, draft, "gain_item", item_id="linking-cord")
+
+    _ = change(ENGINE, draft, "use_item", item_id="linking-cord", mon_id=ursaring.mon_id)
+
+    assert ursaring.species_id == "ursaluna"
+
+
 def test_an_evolution_follows_the_gender() -> None:
     draft = started().draft()
     _in(draft, "kalos")

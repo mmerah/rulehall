@@ -58,12 +58,12 @@ Coral City Locals, Locals at Prism Games[prism-games]; stage: open
 registration is open: call `register_team` when the player signs up
 
 # THE TEAM
-- Salamence[salamence] Dragon/Flying @ Salamencite; Intimidate; Timid; SP 2/0/0/32/0/32; moves: Protect, Hyper Voice, Tailwind, Draco Meteor — While basking in the joy of flight generally keeps this Pokémon in high spirits, Salamence turns into an uncontrollable menace if something angers it.
-- Sneasler[sneasler] Fighting/Poison @ White Herb; Unburden; Adamant; SP 2/32/0/0/0/32; moves: Close Combat, Dire Claw, Protect, Fake Out — Because of Sneasler's virulent poison and daunting physical prowess, no other species could hope to best it on the frozen highlands. Preferring solitude, this species does not form packs.
+- Salamence[salamence] Dragon/Flying @ Salamencite; Intimidate; Timid; SP 2/0/0/32/0/32; moves: Protect, Hyper Voice, Tailwind, Draco Meteor — It’s uncontrollable if enraged. It flies around spouting flames, scorching fields and mountains.
+- Sneasler[sneasler] Fighting/Poison @ White Herb; Unburden; Adamant; SP 2/32/0/0/0/32; moves: Close Combat, Dire Claw, Protect, Fake Out — Because of Sneasler’s virulent poison and daunting physical prowess, no other species could hope to best it on the frozen highlands. Preferring solitude, this species does not form packs.
 - Kingambit[kingambit] Dark/Steel @ Life Orb; Defiant; Adamant; SP 32/32/0/0/1/1; moves: Sucker Punch, Kowtow Cleave, Protect, Iron Head — Though it commands a massive army in battle, it’s not skilled at devising complex strategies. It just uses brute strength to keep pushing.
-- Incineroar[incineroar] Fire/Dark @ Sitrus Berry; Intimidate; Impish; SP 32/0/10/0/1/23; moves: Fake Out, Parting Shot, Flare Blitz, Throat Chop — Incineroar’s rough and aggressive behavior is its most notable trait, but the way it helps out small Pokémon shows that it has a kind side as well.
-- Basculegion[basculegion] Water/Ghost @ Choice Scarf; Adaptability; Adamant; SP 2/32/0/0/0/32; moves: Last Respects, Aqua Jet, Wave Crash, Flip Turn — Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.
-- Arcanine-Hisui[arcaninehisui] Fire/Rock @ Focus Sash; Rock Head; Jolly; SP 2/32/0/0/0/32; moves: Flare Blitz, Protect, Head Smash, Extreme Speed — Snaps at its foes with fangs cloaked in blazing flame. Despite its bulk, it deftly feints every which way, leading opponents on a deceptively merry chase as it all but dances around them.
+- Incineroar[incineroar] Fire/Dark @ Sitrus Berry; Intimidate; Impish; SP 32/0/10/0/1/23; moves: Fake Out, Parting Shot, Flare Blitz, Throat Chop — After hurling ferocious punches and flinging furious kicks, it finishes opponents off by spewing fire from around its navel.
+- Basculegion[basculegion] Water/Ghost @ Choice Scarf; Adaptability; Adamant; SP 2/32/0/0/0/32; moves: Last Respects, Aqua Jet, Wave Crash, Flip Turn — It can jump with incredible power. Parts of its body are tinged red by the rage of its fallen friends.
+- Arcanine-Hisui[arcaninehisui] Fire/Rock @ Focus Sash; Rock Head; Jolly; SP 2/32/0/0/0/32; moves: Flare Blitz, Protect, Head Smash, Extreme Speed — Its magnificent bark conveys a sense of majesty. Anyone hearing it can’t help but grovel before it.
 
 # THE RIVAL
 Sable[sable]; style: reads the board fast and switches with a grin

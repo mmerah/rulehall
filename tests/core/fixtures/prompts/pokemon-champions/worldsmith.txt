@@ -42,18 +42,18 @@ place: Prism Games
 CP 0; tiers allowed for the next event: Locals (locals)
 
 # ARCHETYPES
-- Tailwind (tailwind): setter Staraptor, cores Gholdengo, Arcanine-Hisui
-- Trick Room (trickroom): setter Indeedee-F, cores Gardevoir, Sneasler
+- Tailwind (tailwind): setter Whimsicott, cores Basculegion, Kingambit
+- Trick Room (trickroom): setter Farigiraf, cores Sylveon, Garchomp
 - Rain (rain): setter Pelipper, cores Archaludon, Sneasler
-- Sun (sun): setter Charizard, cores Garchomp, Venusaur
-- Sand (sand): setter Tyranitar, cores Excadrill, Gholdengo
-- Snow (snow): setter Froslass, cores Kingambit, Sneasler
-- Psychic Terrain (psychicterrain): setter Indeedee, cores Sneasler, Excadrill
-- Grassy Terrain (grassyterrain): setter Rillaboom, cores Incineroar, Raichu
-- Goodstuffs (goodstuffs): setter Sneasler, cores Kingambit, Incineroar
+- Sun (sun): setter Charizard, cores Garchomp, Kingambit
+- Sand (sand): setter Tyranitar, cores Excadrill, Milotic
+- Snow (snow): setter Froslass, cores Sneasler, Kingambit
+- Psychic Terrain (psychicterrain): setter Indeedee-F, cores Sneasler, Gardevoir
+- Grassy Terrain (grassyterrain): setter Rillaboom, cores Incineroar, Sneasler
+- Goodstuffs (goodstuffs): setter Sneasler, cores Kingambit, Basculegion
 
 # ACE SPECIES
-sneasler, rillaboom, incineroar, garchomp, kingambit, raichu, basculegion, archaludon, floetteeternal, charizard, pelipper, gholdengo, staraptor, arcaninehisui, golisopod, basculegionf, milotic, sylveon, indeedeef, gengar, farigiraf, delphox, whimsicott, volcarona, venusaur, sinistcha, gardevoir, primarina, dragonite, salamence, kommoo, grimmsnarl, tyranitar, froslass, politoed, toxapex, excadrill, glimmora, vivillon, torkoal, maushold, hydreigon, lycanrocdusk, pyroar, mamoswine, lucario, rotomwash, sableye, scrafty, tsareena, drampa, espathra, aegislash, snorlax, baxcalibur, gallade, meowscarada, hatterene, typhlosionhisui, gyarados, hawlucha, vileplume, araquanid, houndstone, mimikyu, samurotthisui, weavile, malamar, meganium
+sneasler, kingambit, incineroar, rillaboom, basculegion, garchomp, charizard, floetteeternal, whimsicott, salamence, raichu, farigiraf, sylveon, venusaur, milotic, gholdengo, arcaninehisui, staraptor, dragonite, indeedeef, froslass, sinistcha, gengar, archaludon, volcarona, gardevoir, tyranitar, primarina, armarouge, excadrill, pelipper, torkoal, delphox, grimmsnarl, glimmora, vivillon, toxapex, aerodactyl, kangaskhan, barbaracle, ninetalesalola, maushold, hydreigon, blaziken, mawile, pyroar, talonflame, mamoswine, rotomwash, lucario, sableye, corviknight, drampa, scrafty, tsareena, meowscarada, gallade, gyarados, hatterene, pawmot, typhlosionhisui, hawlucha, houndstone, mimikyu, vileplume, araquanid, weavile, clefable, klefki, malamar, meganium, starmie
 
 # WHAT COMES NEXT
 Deeper in, toward the sound.

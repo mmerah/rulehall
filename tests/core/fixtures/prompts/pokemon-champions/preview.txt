@@ -99,8 +99,8 @@ How much each attacking type does to each defending type. Any pair not listed do
 - Hydro Pump (move): Water, special, power 110, 80% accuracy. No additional effect.
 - Thunderbolt (move): Electric, special, power 90, 100% accuracy. 10% chance to paralyze the target.
 - Will-O-Wisp (move): Fire, status, 85% accuracy. Burns the target.
-- Chlorophyll (ability): Boosts the Pokémon's Speed stat in harsh sunlight.
-- Prankster (ability): Gives priority to the Pokémon's status moves.
+- Chlorophyll (ability): Boosts the Pokémon’s Speed stat in harsh sunlight.
+- Prankster (ability): Gives priority to the Pokémon’s status moves.
 - Multiscale (ability): Reduces the amount of damage the Pokémon takes while its HP is full.
 - Sand Stream (ability): The Pokémon summons a sandstorm when it enters a battle.
 - Hospitality (ability): When the Pokémon enters a battle, it showers its ally with hospitality, restoring a small amount of the ally's HP

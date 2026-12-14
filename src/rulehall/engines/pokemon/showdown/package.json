@@ -1,7 +1,7 @@
 {
   "private": true,
   "engines": {"node": ">=22.18.0"},
-  "dependencies": {"pokemon-showdown": "https://codeload.github.com/smogon/pokemon-showdown/tar.gz/51ad80fa5b264a28416b0d78667519a97ba2d2ee"},
+  "dependencies": {"pokemon-showdown": "https://codeload.github.com/smogon/pokemon-showdown/tar.gz/a458f9d8c3b5782eb1053bd1a6b317f3163ea5a1"},
   "scripts": {
     "postinstall": "node node_modules/pokemon-showdown/build",
     "setup": "npm ci --omit=optional && node fetch-assets.js",

@@ -91,7 +91,7 @@ final terms so far: the boss's ace is the next gym's level +0
 - Water: strong vs Fire, Ground, Rock; weak vs Dragon, Grass, Water
 
 # THE TEAM
-- Charmander[charmander] L5 Fire, 20/20 HP, help +2; moves: Growl (Normal) 64/64, Scratch (Normal) 56/56, Ember (Fire) 40/40 — From the time it is born, a flame burns at the tip of its tail. Its life would end if the flame were to go out.
+- Charmander[charmander] L5 Fire, 20/20 HP, help +2; moves: Growl (Normal) 64/64, Scratch (Normal) 56/56, Ember (Fire) 40/40 — The flame on its tail indicates Charmander’s life force. If it is healthy, the flame burns brightly.
 
 # THE BOX
 - (none)
@@ -101,10 +101,10 @@ final terms so far: the boss's ace is the next gym's level +0
 - Potion[potion] ×2
 
 # WILD HERE
-- Pidgey[pidgey] Normal/Flying L2-4, weight 3 — Very docile. If attacked, it will often kick up sand to protect itself rather than fight back.
-- Rattata[rattata] Normal L2-4, weight 3 — Will chew on anything with its fangs. If you see one, you can be certain that 40 more live in the area.
-- Caterpie[caterpie] Bug L3-5, weight 2 — Its short feet are tipped with suction pads that enable it to tirelessly climb slopes and walls.
-- Bellsprout[bellsprout] Grass/Poison L3-5, weight 2 — Prefers hot and humid places. It ensnares tiny bugs with its vines and devours them.
+- Pidgey[pidgey] Normal/Flying L2-4, weight 3 — It is docile and prefers to avoid conflict. If disturbed, however, it can ferociously strike back.
+- Rattata[rattata] Normal L2-4, weight 3 — It’s cautious in the extreme, and its hardy vitality lets it live in any kind of environment.
+- Caterpie[caterpie] Bug L3-5, weight 2 — It releases a stench from its red antennae to repel enemies. It grows by molting repeatedly.
+- Bellsprout[bellsprout] Grass/Poison L3-5, weight 2 — Even though its body is extremely skinny, it is blindingly fast when catching its prey.
 
 # RECENT PLAY (turn 2)
 ## Scene: The Harbour Road
