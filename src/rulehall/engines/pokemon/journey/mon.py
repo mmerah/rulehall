@@ -392,10 +392,12 @@ class Mon(Mutable):
                 continue
             if evolved.evo_type == "useItem" and evolved.evo_item == item_name:
                 return evo_id
-            by_cord = evolved.evo_type in ("trade", "other") and item_name == dex().item_name(
-                LINKING_CORD_ID
-            )
-            if by_cord and evolved.evo_item in (None, held):
+            if item_name != dex().item_name(LINKING_CORD_ID):
+                continue
+            # Journey uses the cord for Ursaring's full-moon evolution.
+            if evo_id == "ursaluna" or (
+                evolved.evo_type in ("trade", "other") and evolved.evo_item in (None, held)
+            ):
                 return evo_id
         return None
 

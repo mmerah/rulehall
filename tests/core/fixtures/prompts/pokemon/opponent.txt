@@ -65,8 +65,8 @@ How much each attacking type does to each defending type. Any pair not listed do
 - Leech Seed (move): Grass, status, 90% accuracy. 1/8 of target's HP is restored to user every turn.
 - Growl (move): Normal, status, 100% accuracy. Lowers the foe(s) Attack by 1.
 - Quick Attack (move): Normal, physical, power 40, 100% accuracy. Usually goes first.
-- Overgrow (ability): Powers up Grass-type moves when the Pokémon's HP is low.
-- Guts (ability): It's so gutsy that having a status condition boosts the Pokémon's Attack stat.
+- Overgrow (ability): Powers up Grass-type moves when the Pokémon’s HP is low.
+- Guts (ability): It’s so gutsy that having a status condition boosts the Pokémon’s Attack stat.
 
 # TURN 2
 Field: nothing special.

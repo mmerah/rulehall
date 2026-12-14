@@ -6,7 +6,7 @@ A Pokemon journey played as a tabletop RPG. No official Pokemon tabletop game ex
 
 ## Sources
 
-- **Pokemon Showdown**, the simulator: <https://github.com/smogon/pokemon-showdown>. `showdown/package.json` pins `pokemon-showdown` to the tarball of commit `51ad80fa5b264a28416b0d78667519a97ba2d2ee` of its `master` branch, and its `postinstall` builds the simulator. It runs every battle and supplies the species, moves, learnsets, abilities and items of the dex.
+- **Pokemon Showdown**, the simulator: <https://github.com/smogon/pokemon-showdown>. `showdown/package.json` pins `pokemon-showdown` to the tarball of commit `a458f9d8c3b5782eb1053bd1a6b317f3163ea5a1` of its `master` branch, and its `postinstall` builds the simulator. It runs every battle and supplies the species, moves, learnsets, abilities and items of the dex.
 - **Pokemon Showdown client**, the battle view: <https://github.com/smogon/pokemon-showdown-client>. The setup fetches its built battle files and styles from <https://play.pokemonshowdown.com/>.
 - **PokeAPI**: <https://pokeapi.co/>. The regional dexes of the packs, EV yields, ability texts and Pokedex entries. Item icons come from <https://github.com/PokeAPI/sprites>.
 - **Smogon usage statistics**: <https://www.smogon.com/stats/>. The bo3 "chaos" file of the newest Champions VGC format of the pinned Showdown, from the newest month that publishes it, gives the presets, assumed spreads, usage cards and teammate shares of `champions/data.json`.
