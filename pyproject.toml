@@ -6,7 +6,7 @@ license = "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
-    "nicegui==3.18.0",
+    "nicegui==4.2.0",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.3",
     "python-dotenv==1.2.4",
