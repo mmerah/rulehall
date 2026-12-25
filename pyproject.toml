@@ -8,11 +8,11 @@ requires-python = ">=3.13"
 dependencies = [
     "nicegui==3.18.0",
     "pydantic==2.14.4",
-    "pydantic-settings==2.16.3",
+    "pydantic-settings==2.16.4",
     "python-dotenv==1.2.4",
     "httpx==0.29.0",
     "pypdf==6.21.4",
-    "mcp==2.3.0",
+    "mcp==2.4.0",
 ]
 
 [project.scripts]
@@ -30,10 +30,10 @@ dev = [
     "basedpyright==1.40.2",
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
 ]
 qa = [
-    "playwright==1.65.2",
+    "playwright==1.66.1",
 ]
 
 [tool.uv]
